@@ -1,0 +1,362 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Stage Rental Pro — Complete System</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/modern-normalize/1.1.0/modern-normalize.min.css">
+<style>
+  :root{
+    --bg:#130553;--card:#eddada;--text:#111;--muted:#555555;--accent:#adcc00;
+  }
+  [data-theme="dark"]{ --bg:rgb(153, 81, 81); --card:#e59c9c; --text:#f5f8e6; --accent:#370367;}
+  body{font-family:Inter, system-ui, Arial, sans-serif;background:var(--bg);color:var(--text);padding:18px}
+  .wrap{max-width:1100px;margin:0 auto}
+  .top{display:flex;gap:12px;align-items:center;justify-content:space-between}
+  .top h1{font-family:'Times New Roman', Times, serif; font-size: 30px; color: #f0ea2a;}
+  .card{background:var(--card);padding:16px;border-radius:10px;box-shadow:0 6px 8px rgb(25, 8, 54);margin-top:14px}
+  input,select,button,textarea{padding:10px;border-radius:6px;border:1px solid #d4d6c6;width:100%;box-sizing:border-box}
+  label{font-size:15px;color:#1d595b}
+  .myFoot{font-size: 22px; font-family: 'Times New Roman', Times, serif; color:rgb(200, 234, 10);}
+  .myFoot1{font-size: 22px; font-family: 'Times New Roman', Times, serif; color:#1b0231;}
+  .grid{display:grid;grid-template-columns:1fr 360px;gap:14px}
+  .small-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  button.primary{background:var(--accent);color:#fff;border:none}
+  .muted{color:var(--muted);font-size:18px; font-family: 'Times New Roman', Times, serif;}
+  .flex{display:flex;gap:8px;align-items:center}
+  .right{justify-self:end}
+  table{width:100%;border-collapse:collapse}
+  th,td{padding:8px;text-align:left;border-bottom:1px solid #e6eef8}
+  .actions button{margin-right:6px}
+  .receipt{white-space:pre-wrap;font-family:monospace;font-size:13px}
+  .small{font-size:13px}
+  .controls{display:flex;gap:8px}
+  .link{background:transparent;border:1px dashed #888;padding:6px;border-radius:6px; color:#f0ea2a}
+  .hidden{display:none}
+  .full{grid-column:1/-1}
+  footer{margin-top:20px;text-align:center;color:var(--muted); font-size: 38px;}
+  @media(max-width:900px){.grid{grid-template-columns:1fr}.right{justify-self:auto}}
+</style>
+</head>
+<body>
+<div class="wrap" id="app">
+  <div class="top">
+    <h1>⛺CAESAR'S RENTALS & CHATTELS SERVICES</h1>
+    <div class="flex">
+      <button id="toggleTheme" class="link">Toggle Dark</button>
+      <button id="openLogin" class="link">Staff Login</button>
+      <button id="openAdmin" class="link">Admin</button>
+    </div>
+  </div>
+
+  <div class="grid">
+    <div>
+      <!-- Booking Form -->
+      <div class="card" id="bookingCard">
+        <h3>New Booking / Invoice</h3>
+        <div class="small-grid">
+          <div>
+            <label>Customer Name</label>
+            <input id="custName" placeholder="Full name" />
+          </div>
+          <div>
+            <label>Phone</label>
+            <input id="custPhone" placeholder="Phone number" />
+          </div>
+        </div>
+        <div class="small-grid">
+          <div>
+            <label>Event Date</label>
+            <input type="date" id="eventDate" />
+          </div>
+          <div>
+            <label>Cashier (who serves)</label>
+            <input id="cashier" placeholder="Cashier username" />
+          </div>
+        </div>
+
+        <label>Stage Size</label>
+        <select id="stageSize">
+          <option value="0">-- Select --</option>
+          <option value="3000">40×40 — GHC 3000</option>
+          <option value="2800">40×36 — GHC 2800</option>
+          <option value="2500">40×20 — GHC 2500</option>
+          <option value="2300">36×36 — GHC 2300</option>
+          <option value="2000">36×20 — GHC 2000</option>
+          <option value="1800">20×20 — GHC 1800</option>
+          <option value="1500">16×16 — GHC 1500</option>
+          <option value="1200">16×8 — GHC 1200</option>
+          <option value="1000">8×8 — GHC 1000</option>
+        </select>
+
+        <div style="margin-top:10px" class="small-grid">
+          <div>
+            <label>Chairs (GHC 5)</label>
+            <input id="chairs" type="number" min="0" value="0" />
+          </div>
+          <div>
+            <label>Tables (GHC 20)</label>
+            <input id="tables" type="number" min="0" value="0" />
+          </div>
+        </div>
+        <div class="small-grid" style="margin-top:8px">
+          <div>
+            <label>Canopies (GHC 100)</label>
+            <input id="canopies" type="number" min="0" value="0" />
+          </div>
+          <div>
+            <label>Other Notes</label>
+            <input id="notes" placeholder="Special instructions" />
+          </div>
+        </div>
+
+        <div style="margin-top:10px" class="small-grid">
+          <div>
+            <label>Payment Method</label>
+            <select id="paymentMethod"><option value="Cash">Cash</option><option value="MoMo">Mobile Money</option></select>
+          </div>
+          <div>
+            <label>Deposit Paid</label>
+            <input id="deposit" type="number" min="0" value="0" />
+          </div>
+        </div>
+
+        <div style="margin-top:12px" class="controls">
+          <button class="primary" onclick="createInvoice()">Create & Save Invoice</button>
+          <button onclick="previewReceipt()">Preview Receipt</button>
+          <button onclick="clearBooking()">Clear</button>
+        </div>
+
+        <div id="liveTotals" class="muted" style="margin-top:10px"></div>
+      </div>
+
+      <!-- Inventory Manager -->
+      <div class="card" style="margin-top:12px">
+        <h3>Inventory Management</h3>
+        <div class="small-grid">
+          <input id="invName" placeholder="Item name (e.g., Chair)" />
+          <input id="invPrice" placeholder="Price" type="number" min="0" />
+        </div>
+        <div class="small-grid" style="margin-top:6px">
+          <input id="invQty" placeholder="Quantity" type="number" min="0" />
+          <button onclick="addInventory()">Add / Update Item</button>
+        </div>
+        <div id="inventoryList" style="margin-top:10px"></div>
+      </div>
+
+      <!-- Reports -->
+      <div class="card" style="margin-top:12px">
+        <h3>Reports</h3>
+        <div class="small-grid">
+          <input type="date" id="reportFrom" />
+          <input type="date" id="reportTo" />
+        </div>
+        <div style="margin-top:8px" class="controls">
+          <button onclick="generateReport()">Generate</button>
+          <button onclick="exportReportPDF()">Export PDF</button>
+        </div>
+        <div id="reportResult" style="margin-top:8px"></div>
+      </div>
+    </div>
+
+    <div>
+      <!-- Right column: Saved Invoices and Receipt -->
+      <div class="card">
+        <h3>Saved Invoices</h3>
+        <div style="display:flex;gap:8px;margin-bottom:8px">
+          <input id="searchInvoice" placeholder="Search by name or phone" />
+          <button onclick="renderInvoices()">Search</button>
+        </div>
+        <div id="invoicesTable" style="max-height:360px;overflow:auto"></div>
+      </div>
+
+      <div class="card" style="margin-top:12px">
+        <h3>Receipt / Preview</h3>
+        <div id="receiptPreview" class="receipt">No receipt selected.</div>
+        <div style="margin-top:8px" class="controls">
+          <button onclick="printReceipt()">Print</button>
+          <button onclick="downloadPDF()">Download PDF</button>
+          <button onclick="generateQR()">Generate QR</button>
+        </div>
+        <div id="qrcode"></div>
+      </div>
+
+      <div class="card" style="margin-top:12px">
+        <h3>Staff / Users</h3>
+        <div class="small-grid">
+          <input id="newUser" placeholder="username" />
+          <input id="newPass" placeholder="password" type="password" />
+        </div>
+        <div style="margin-top:8px" class="controls">
+          <button onclick="createUser()">Create Staff</button>
+          <button onclick="listUsers()">List Users</button>
+        </div>
+        <div id="usersList" style="margin-top:8px"></div>
+      </div>
+    </div>
+
+    <div class="full card">
+      <h3>Admin Panel (Quick)</h3>
+      <div class="small-grid">
+        <button onclick="openAdminModal()">Open Admin Login</button>
+        <button onclick="seedSampleData()">Seed Sample Data</button>
+        <button onclick="clearAll()">Clear All Data</button>
+      </div>
+      <p class="myFoot1">Data is stored locally in your browser (localStorage). Use export report to save PDFs.</p>
+    </div>
+  </div>
+
+  <footer class="myFoot">Built By Caesar Julius — Admin default: <strong>admin/admin123</strong>. Cashier accounts can be created under Staff & Users.</footer>
+</div>
+
+<!-- Dependencies (CDN) -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+<script>
+// Simple app state and helpers
+const LS_KEYS = {INVOICES:'stage_rental_invoices', USERS:'stage_rental_users', INVENTORY:'stage_rental_inventory'};
+function lsGet(k){try{return JSON.parse(localStorage.getItem(k))||[];}catch(e){return []}}
+function lsSet(k,v){localStorage.setItem(k,JSON.stringify(v))}
+
+// Initialize defaults
+function init(){
+  if(!localStorage.getItem(LS_KEYS.USERS)){
+    lsSet(LS_KEYS.USERS,[{username:'admin',password:'admin123',role:'admin'}]);
+  }
+  if(!localStorage.getItem(LS_KEYS.INVENTORY)){
+    lsSet(LS_KEYS.INVENTORY,[
+      {name:'Chair',price:5,qty:500},
+      {name:'Table',price:20,qty:100},
+      {name:'Canopy',price:100,qty:50}
+    ])
+  }
+  renderInventory(); renderInvoices(); updateLiveTotals();
+}
+
+// Inventory functions
+function addInventory(){
+  const name=document.getElementById('invName').value.trim();
+  const price=parseInt(document.getElementById('invPrice').value)||0;
+  const qty=parseInt(document.getElementById('invQty').value)||0;
+  if(!name||price<=0) return alert('Provide item name & price');
+  const items=lsGet(LS_KEYS.INVENTORY);
+  const existing=items.find(i=>i.name.toLowerCase()===name.toLowerCase());
+  if(existing){ existing.price=price; existing.qty = (existing.qty||0)+qty; }
+  else items.push({name,price,qty});
+  lsSet(LS_KEYS.INVENTORY,items); renderInventory();
+}
+function renderInventory(){
+  const items=lsGet(LS_KEYS.INVENTORY);
+  const el=document.getElementById('inventoryList');
+  if(!el) return;
+  if(items.length===0){el.innerHTML='<div class="muted">No inventory</div>';return}
+  let html='<table><thead><tr><th>Item</th><th>Price</th><th>Qty</th><th></th></tr></thead><tbody>';
+  items.forEach((it,idx)=>{
+    html+=`<tr><td>${it.name}</td><td>GHC ${it.price}</td><td>${it.qty}</td><td class="actions"><button onclick="editInv(${idx})">Edit</button><button onclick="removeInv(${idx})">Remove</button></td></tr>`
+  })
+  html+='</tbody></table>';
+  el.innerHTML=html;
+}
+function editInv(i){
+  const items=lsGet(LS_KEYS.INVENTORY); const it=items[i];
+  document.getElementById('invName').value=it.name; document.getElementById('invPrice').value=it.price; document.getElementById('invQty').value=it.qty;
+}
+function removeInv(i){ if(!confirm('Remove item?')) return; const items=lsGet(LS_KEYS.INVENTORY); items.splice(i,1); lsSet(LS_KEYS.INVENTORY,items); renderInventory(); }
+
+// Invoice creation
+function calculateTotals(){
+  const size= parseInt(document.getElementById('stageSize').value)||0;
+  const chairs = parseInt(document.getElementById('chairs').value)||0;
+  const tables = parseInt(document.getElementById('tables').value)||0;
+  const canopies = parseInt(document.getElementById('canopies').value)||0;
+  const chairsCost=chairs*5; const tablesCost=tables*20; const canopiesCost=canopies*100;
+  const total=size+chairsCost+tablesCost+canopiesCost; return {size,chairs,tables,canopies,chairsCost,tablesCost,canopiesCost,total};
+}
+function updateLiveTotals(){ const t=calculateTotals(); document.getElementById('liveTotals').innerText=`Estimated total: GHC ${t.total}` }
+['stageSize','chairs','tables','canopies'].forEach(id=>document.getElementById(id).addEventListener('change',updateLiveTotals));
+
+function createInvoice(){
+  const name=document.getElementById('custName').value.trim(); const phone=document.getElementById('custPhone').value.trim();
+  const date=document.getElementById('eventDate').value; const cashier=document.getElementById('cashier').value||'Unknown';
+  const payment=document.getElementById('paymentMethod').value; const deposit=parseInt(document.getElementById('deposit').value)||0; const notes=document.getElementById('notes').value||'';
+  if(!name||!phone||!date) return alert('Customer name, phone and event date are required');
+  const t=calculateTotals(); const balance=t.total-deposit;
+  const invoices=lsGet(LS_KEYS.INVOICES);
+  const id='INV-'+Date.now();
+  const invoice={id, name,phone,date, cashier, items:{stagePrice:t.size,chairs:t.chairs,tables:t.tables,canopies:t.canopies,chairsCost:t.chairsCost,tablesCost:t.tablesCost,canopiesCost:t.canopiesCost}, total:t.total, deposit, balance, payment, notes, createdAt:new Date().toISOString()};
+  invoices.unshift(invoice); lsSet(LS_KEYS.INVOICES,invoices); renderInvoices(); alert('Invoice saved locally');
+}
+
+function renderInvoices(filter){
+  const q=document.getElementById('searchInvoice').value.trim().toLowerCase(); const invoices=lsGet(LS_KEYS.INVOICES);
+  const el=document.getElementById('invoicesTable'); if(invoices.length===0){el.innerHTML='<div class="muted">No invoices yet</div>';return}
+  let rows=''; invoices.filter(inv=>!q||inv.name.toLowerCase().includes(q)||inv.phone.includes(q)).forEach(inv=>{
+    rows+=`<div style="padding:8px;border-bottom:1px solid #eee"><div><strong>${inv.name}</strong> — ${inv.phone} <span class="muted">(${inv.date})</span></div><div class="muted">Total: GHC ${inv.total} | Balance: GHC ${inv.balance}</div><div style="margin-top:6px" class="controls"><button onclick='viewInvoice("${inv.id}")'>View</button><button onclick='deleteInvoice("${inv.id}")'>Delete</button></div></div>`
+  })
+  el.innerHTML=rows;
+}
+function viewInvoice(id){ const invoices=lsGet(LS_KEYS.INVOICES); const inv=invoices.find(i=>i.id===id); if(!inv) return; const txt=buildReceiptText(inv); document.getElementById('receiptPreview').innerText=txt; window.scrollTo({top:0,behavior:'smooth'}); }
+function deleteInvoice(id){ if(!confirm('Delete invoice?')) return; let invoices=lsGet(LS_KEYS.INVOICES); invoices=invoices.filter(i=>i.id!==id); lsSet(LS_KEYS.INVOICES,invoices); renderInvoices(); }
+
+function buildReceiptText(inv){ return `Stage Rental Receipt
+------------------------------
+Invoice: ${inv.id}
+Customer: ${inv.name}
+Phone: ${inv.phone}
+Event Date: ${inv.date}
+Cashier: ${inv.cashier}
+
+Stage Price: GHC ${inv.items.stagePrice}
+Chairs (${inv.items.chairs}): GHC ${inv.items.chairsCost}
+Tables (${inv.items.tables}): GHC ${inv.items.tablesCost}
+Canopies (${inv.items.canopies}): GHC ${inv.items.canopiesCost}
+
+Total: GHC ${inv.total}
+Deposit: GHC ${inv.deposit}
+Balance: GHC ${inv.balance}
+Payment: ${inv.payment}
+Notes: ${inv.notes}
+
+Created: ${new Date(inv.createdAt).toLocaleString()}
+------------------------------
+Thank you for your business!` }
+
+function previewReceipt(){ const t=calculateTotals(); const inv={id:'DRAFT',name:document.getElementById('custName').value||'Guest',phone:document.getElementById('custPhone').value||'',date:document.getElementById('eventDate').value||'',cashier:document.getElementById('cashier').value||'', items:{stagePrice:t.size,chairs:t.chairs,tables:t.tables,canopies:t.canopies,chairsCost:t.chairsCost,tablesCost:t.tablesCost,canopiesCost:t.canopiesCost}, total:t.total, deposit:parseInt(document.getElementById('deposit').value)||0, balance:t.total-(parseInt(document.getElementById('deposit').value)||0), payment:document.getElementById('paymentMethod').value, notes:document.getElementById('notes').value||'', createdAt:new Date().toISOString()}; document.getElementById('receiptPreview').innerText=buildReceiptText(inv); }
+
+// Print / PDF / QR
+function printReceipt(){ window.print(); }
+
+async function downloadPDF(){ const { jsPDF } = window.jspdf; const doc = new jsPDF(); const text=document.getElementById('receiptPreview').innerText; const split = doc.splitTextToSize(text,180); doc.setFontSize(11); doc.text(split,10,10); doc.save('invoice.pdf'); }
+function generateQR(){ const el=document.getElementById('qrcode'); el.innerHTML=''; const text=document.getElementById('receiptPreview').innerText || 'No receipt'; new QRCode(el, {text:text,width:160,height:160}); }
+
+// Reports
+function generateReport(){ const from=document.getElementById('reportFrom').value; const to=document.getElementById('reportTo').value; if(!from||!to) return alert('Select from and to dates'); const invoices=lsGet(LS_KEYS.INVOICES); const f=new Date(from); const t=new Date(to); t.setHours(23,59,59,999); const filtered = invoices.filter(inv=>{ const d=new Date(inv.createdAt); return d>=f && d<=t }); let total=0; let balance=0; filtered.forEach(i=>{ total+=i.total; balance+=i.balance}); document.getElementById('reportResult').innerHTML=`<div class="muted">Found ${filtered.length} invoices</div><div>Total sales: GHC ${total}</div><div>Total outstanding: GHC ${balance}</div>`; }
+async function exportReportPDF(){ const from=document.getElementById('reportFrom').value; const to=document.getElementById('reportTo').value; if(!from||!to) return alert('Select dates'); const { jsPDF } = window.jspdf; const doc=new jsPDF(); const invoices=lsGet(LS_KEYS.INVOICES); const f=new Date(from); const t=new Date(to); t.setHours(23,59,59,999); const filtered = invoices.filter(inv=>{ const d=new Date(inv.createdAt); return d>=f && d<=t }); let y=10; doc.setFontSize(12); doc.text(`Stage Rental Report (${from} — ${to})`,10,y); y+=8; filtered.forEach(inv=>{ const line=`${inv.createdAt.split('T')[0]} | ${inv.id} | ${inv.name} | GHC ${inv.total} | Balance GHC ${inv.balance}`; doc.setFontSize(10); doc.text(line,10,y); y+=6; if(y>270){doc.addPage(); y=10}}); doc.save('report.pdf'); }
+
+// Users
+function createUser(){ const u=document.getElementById('newUser').value.trim(); const p=document.getElementById('newPass').value.trim(); if(!u||!p) return alert('Enter username & password'); const users=lsGet(LS_KEYS.USERS); if(users.find(x=>x.username===u)) return alert('User exists'); users.push({username:u,password:p,role:'cashier'}); lsSet(LS_KEYS.USERS,users); alert('User created'); listUsers(); }
+function listUsers(){ const users=lsGet(LS_KEYS.USERS); const el=document.getElementById('usersList'); el.innerHTML=users.map(u=>`<div>${u.username} — ${u.role}</div>`).join(''); }
+
+// Simple Login & Admin modal (in-page prompt for simplicity)
+function openLogin(){ const username=prompt('Username'); const password=prompt('Password'); if(!username) return; const users=lsGet(LS_KEYS.USERS); const u=users.find(x=>x.username===username && x.password===password); if(!u) return alert('Invalid credentials'); alert(`Welcome ${u.username} (${u.role})`); }
+function openAdminModal(){ const username=prompt('Admin username'); const password=prompt('Admin password'); if(username==='admin' && password==='admin123'){ alert('Admin access granted — you can use seed and clear functions'); } else alert('Invalid admin credentials'); }
+
+// Quick utilities
+function seedSampleData(){ if(!confirm('Seed sample invoices & inventory?')) return; const invoices=[...Array(6)].map((_,i)=>({id:'INV-'+Date.now()+i,name:'Customer '+(i+1),phone:'02400000'+i,date:new Date().toISOString().split('T')[0],cashier:'admin',items:{stagePrice:3000,chairs:10,tables:2,canopies:1,chairsCost:50,tablesCost:40,canopiesCost:100},total:3190,deposit:500,balance:2690,payment:'MoMo',notes:'',createdAt:new Date(Date.now()-i*86400000).toISOString()})); lsSet(LS_KEYS.INVOICES,invoices.concat(lsGet(LS_KEYS.INVOICES))); renderInvoices(); renderInventory(); alert('Seeded'); }
+function clearAll(){ if(!confirm('Clear ALL local data?')) return; localStorage.removeItem(LS_KEYS.INVOICES); localStorage.removeItem(LS_KEYS.INVENTORY); localStorage.removeItem(LS_KEYS.USERS); init(); alert('Cleared'); }
+
+// Helpers for UI actions
+function viewInvoiceByIndex(i){ const inv=lsGet(LS_KEYS.INVOICES)[i]; document.getElementById('receiptPreview').innerText=buildReceiptText(inv); }
+function downloadInvoiceAsPDF(id){ const inv=lsGet(LS_KEYS.INVOICES).find(x=>x.id===id); if(!inv) return; const { jsPDF } = window.jspdf; const doc=new jsPDF(); const text=buildReceiptText(inv); const split=doc.splitTextToSize(text,180); doc.text(split,10,10); doc.save(`${id}.pdf`); }
+
+// Attach quick global handlers
+document.getElementById('toggleTheme').addEventListener('click',()=>{ const root=document.documentElement; if(root.getAttribute('data-theme')==='dark') root.removeAttribute('data-theme'); else root.setAttribute('data-theme','dark'); });
+document.getElementById('openLogin').addEventListener('click',openLogin);
+document.getElementById('openAdmin').addEventListener('click',openAdminModal);
+
+// On load
+init();
+</script>
+</body>
+</html>
